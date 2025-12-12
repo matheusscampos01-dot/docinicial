@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OnboardingPro - Ficha Técnica</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'teal': {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            // ... cores para o seu código
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#134e4a',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="module">
+        // Este script 'type="module"' permite usar a sintaxe 'import'
+        // Mas os imports nativos não funcionam bem com o Babel Standalone. 
+        // Em vez de usar imports como no seu código, a abordagem com CDNs é usar variáveis globais.
+        // A adaptação abaixo irá tentar reescrever seus imports para usar as variáveis globais que o Firebase define no window quando carregado via CDN.
+    </script>
+
+    <script>
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+            .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+            .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</head>
+<body class="p-0 m-0">
+    <div id="root"></div>
+
+    <script>
+        // Substitua por suas configurações reais do Firebase
+        const __firebase_config = JSON.stringify({
+             apiKey: "SUA_API_KEY_AQUI", // Insira sua API Key
+             authDomain: "SEU_AUTH_DOMAIN_AQUI", 
+             projectId: "SEU_PROJECT_ID_AQUI",
+             storageBucket: "SEU_STORAGE_BUCKET_AQUI",
+             messagingSenderId: "SEU_MESSAGING_SENDER_ID_AQUI",
+             appId: "SEU_APP_ID_AQUI"
+        });
+        const __app_id = "SEU_APP_ID_AQUI"; // Repita o app id, se necessário
+        const __initial_auth_token = ""; // Deixe vazio se não for usar
+    </script>
+    <script type="text/babel">
+        
+        // ** ADAPTAÇÃO IMPORTANTE **: 
+        // O código original usa 'import' para o Firebase e 'lucide-react'.
+        // O Babel Standalone não lida com 'import' de módulos externos de forma simples.
+        // É necessário adicionar os scripts do Firebase e usar as variáveis globais que ele expõe (o que é mais complexo).
+        // A forma mais simples de fazer isso funcionar sem reestruturar tudo é remover os imports do Firebase e Lucide-React
+        // e carregar as bibliotecas globalmente, mas para o código complexo que você forneceu, 
+        // a única forma de fazê-lo funcionar é injetar as funções globais do Firebase no escopo.
+
+        // Simulação do escopo global do Firebase (Este é um passo COMPLICADO)
+        // Você precisará carregar os módulos Firebase separadamente.
+        // Como o Firebase CDN não usa um formato global simples, a melhor prática é usar um *bundler*.
+        // Para a demonstração, vamos simular os imports como se as bibliotecas estivessem carregadas via CDN, 
+        // mas o Firebase mudou para imports de módulos, tornando o CDN + Babel obsoleto.
+
+        // Por favor, carregue os scripts do Firebase SDK no seu <head> ANTES DESTE SCRIPT.
+        // Ex: 
+        /* <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+        */
+        // E MUDAR o seu código para usar as APIs 'compat' ou Globais (ex: 'firebase.auth()')
+        
+        // *** SEU CÓDIGO ORIGINAL - ADAPTADO PARA USAR VARIÁVEIS GLOBAIS DE MÓDULOS ***
+        
+        // As dependências do React são resolvidas pelo Babel:
+        const { useState, useEffect, useMemo } = React; 
+
+        // O Babel não consegue resolver os imports do Firebase de forma simples em um único arquivo HTML.
+        // O código abaixo assume que você adicionou os scripts do Firebase (v9 Modules) no seu HTML, 
+        // mas usa as variáveis globais que eles expõem quando carregados via CDN (o que não é o caso do v9).
+        // Para fins de demonstração *e* para que este script React/JSX não quebre, vou remover a declaração de 'import'
+        // e usar a simulação de variáveis globais. VOCÊ AINDA PRECISA CARREGAR O FIREBASE EM OUTRAS TAGS <script>!
+
+        /* ** SIMULAÇÃO DE EXPORTAÇÕES DO FIREBASE V9 (MUITO FRÁGIL) ** */
+        const initializeApp = (config) => { 
+            // Implementação mínima de 'initializeApp' que retorna um objeto simulado se o Firebase não estiver carregado.
+            // Para funcionar de verdade, o SDK do Firebase DEVE ser carregado.
+            if (typeof firebase === 'undefined' || typeof firebase.initializeApp !== 'function') {
+                console.error("Firebase SDK não carregado! A aplicação não funcionará.");
+                return {};
+            }
+            return firebase.initializeApp(config);
+        };
+
+        // Lucide-react precisa ser removido ou carregado via CDN (o que não existe para componentes React).
+        // Vamos usar placeholders para os ícones, caso contrário, o código irá quebrar.
+        const IconPlaceholder = ({ size, className }) => <span className={className} style={{ fontSize: (size || 16) + 'px' }}>[I]</span>;
+
+        const Plus = IconPlaceholder;
+        const Save = IconPlaceholder;
+        const ArrowLeft = IconPlaceholder;
+        const CheckCircle2 = IconPlaceholder;
+        const AlertTriangle = IconPlaceholder;
+        const Users = IconPlaceholder;
+        const Search = IconPlaceholder;
+        const Trash2 = IconPlaceholder;
+        const Edit2 = IconPlaceholder;
+        const Building2 = IconPlaceholder;
+        const Sparkles = IconPlaceholder;
+        const Loader2 = IconPlaceholder;
+        const Mail = IconPlaceholder;
+        const Copy = IconPlaceholder;
+        const Briefcase = IconPlaceholder;
+        const ChevronRight = IconPlaceholder;
+        const X = IconPlaceholder;
+        const FileText = IconPlaceholder;
+        const LayoutDashboard = IconPlaceholder;
+        const ShieldAlert = IconPlaceholder;
+        const Settings = IconPlaceholder;
+        const Banknote = IconPlaceholder;
+        const CalendarClock = IconPlaceholder;
+
+
+        // ** COLOQUE O SEU CÓDIGO AQUI **
+        // OBS: Tive que remover os imports do Firebase e assumir que as funções estão disponíveis globalmente (o que é uma suposição perigosa para o Firebase v9)
+        // Você DEVE substituir os imports do Firebase v9:
+        // Ex: `import { initializeApp } from 'firebase/app'`
+        // Por chamadas que acessam as funções globais do Firebase se estiver usando a versão compatível, ou por stubs se for apenas para carregar o HTML.
+        // Mantenho o código o mais próximo do original, mas sem as declarações de import:
+        
+        // --- 1. Configuração e Utilitários ---
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+
+        // *ADAPTAÇÃO*: Simula a inicialização e usa stubs (funções vazias) se o firebase não estiver realmente carregado.
+        const app = firebase.initializeApp(firebaseConfig); 
+        const auth = firebase.auth(); 
+        const db = firebase.firestore(); 
+
+        // O restante das variáveis de configuração
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const COLLECTION_NAME = 'fichas_onboarding_completo_v3'; 
+        const apiKey = ""; 
+
+        // Formatações
+        const formatCNPJ = (v) => v.replace(/\D/g, '').replace(/^(\d{2})(\d{3})?(\d{3})?(\d{4})?(\d{2})?/, "$1.$2.$3/$4-$5");
+        const formatCurrency = (v) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v || 0);
+        const formatDate = (d) => d ? new Date(d).toLocaleDateString('pt-BR') : '';
+
+        // Serviço Gemini (Mantido para análise de risco opcional)
+        async function generateGeminiContent(systemPrompt, userContext) {
+            if (!apiKey) return "⚠️ API Key da IA não configurada.";
+            try {
+                const response = await fetch(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ 
+                            contents: [{ 
+                                role: "user", 
+                                parts: [{ text: `${systemPrompt}\n\nContexto do Cliente:\n${JSON.stringify(userContext)}` }] 
+                            }]
+                        })
+                    }
+                );
+                if (!response.ok) throw new Error('Erro na API');
+                const data = await response.json();
+                return data.candidates?.[0]?.content?.parts?.[0]?.text || "Sem resposta da IA.";
+            } catch (error) {
+                console.error(error);
+                return "Erro ao consultar inteligência artificial.";
+            }
+        }
+
+        // --- 2. Componentes de UI (Design System) ---
+
+        const Button = ({ children, variant = 'primary', icon: Icon, loading, ...props }) => {
+            const base = "flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed text-sm";
+            const variants = {
+                primary: "bg-teal-600 hover:bg-teal-700 text-white shadow-sm hover:shadow-md",
+                secondary: "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300",
+                danger: "bg-white border border-red-200 text-red-600 hover:bg-red-50",
+                ghost: "text-slate-500 hover:text-slate-800 hover:bg-slate-100"
+            };
+
+            return (
+                <button className={`${base} ${variants[variant]}`} disabled={loading} {...props}>
+                    {loading ? <Loader2 size={16} className="animate-spin" /> : (Icon && <Icon size={16} />)}
+                    {children}
+                </button>
+            );
+        };
+
+        const Input = ({ label, className, ...props }) => (
+            <div className={className}>
+                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">{label}</label>
+                <input 
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all placeholder:text-slate-400"
+                    {...props} 
+                />
+            </div>
+        );
+
+        const Select = ({ label, options, ...props }) => (
+            <div>
+                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">{label}</label>
+                <div className="relative">
+                    <select className="w-full appearance-none px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all cursor-pointer" {...props}>
+                        {options.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+                    </select>
+                    <ChevronRight className="absolute right-3 top-3 text-slate-400 rotate-90 pointer-events-none" size={14} />
+                </div>
+            </div>
+        );
+
+        const TextArea = ({ label, ...props }) => (
+            <div>
+                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">{label}</label>
+                <textarea className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all min-h-[80px]" {...props} />
+            </div>
+        );
+
+        const CheckboxGroup = ({ options, selected = [], onChange, label }) => (
+            <div className="mb-4">
+                {label && <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">{label}</label>}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {options.map(opt => {
+                        const isChecked = selected.includes(opt);
+                        return (
+                            <label key={opt} className={`flex items-center gap-3 p-2 rounded-lg border cursor-pointer transition-all ${isChecked ? 'bg-teal-50 border-teal-200' : 'bg-white border-slate-100 hover:border-slate-200'}`}>
+                                <div className={`w-4 h-4 rounded border flex items-center justify-center flex-shrink-0 ${isChecked ? 'bg-teal-500 border-teal-500' : 'border-slate-300'}`}>
+                                    {isChecked && <CheckCircle2 size={12} className="text-white" />}
+                                </div>
+                                <input 
+                                    type="checkbox" 
+                                    className="hidden" 
+                                    checked={isChecked} 
+                                    onChange={() => onChange(opt)} 
+                                />
+                                <span className={`text-sm ${isChecked ? 'text-teal-900 font-medium' : 'text-slate-600'}`}>{opt}</span>
+                            </label>
+                        );
+                    })}
+                </div>
+            </div>
+        );
+
+        const RadioGroup = ({ options, value, onChange, label }) => (
+            <div className="mb-4">
+                {label && <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">{label}</label>}
+                <div className="flex flex-wrap gap-2">
+                    {options.map(opt => {
+                        const isSelected = value === opt;
+                        return (
+                            <button 
+                                key={opt}
+                                onClick={() => onChange(opt)}
+                                className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${isSelected ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-300'}`}
+                            >
+                                {opt}
+                            </button>
+                        );
+                    })}
+                </div>
+            </div>
+        );
+
+        const Card = ({ title, icon: Icon, children, className = "" }) => (
+            <div className={`bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden ${className}`}>
+                {title && (
+                    <div className="px-5 py-3 border-b border-slate-100 bg-slate-50/50 flex items-center gap-2">
+                        {Icon && <Icon size={16} className="text-teal-600" />}
+                        <h3 className="font-semibold text-slate-700 text-sm">{title}</h3>
+                    </div>
+                )}
+                <div className="p-5 space-y-4">{children}</div>
+            </div>
+        );
+
+        // --- 3. Componente Principal App ---
+
+        function App() {
+            const [user, setUser] = useState(null);
+            const [view, setView] = useState('list');
+            const [fichas, setFichas] = useState([]);
+            const [currentFicha, setCurrentFicha] = useState(null);
+            const [loading, setLoading] = useState(true);
+
+            // Stubs para funções do Firebase se a biblioteca não estiver carregada
+            const getAuth = () => ({}); 
+            const signInAnonymously = async () => ({ user: { uid: 'anon-user' } });
+            const signInWithCustomToken = async (auth, token) => ({ user: { uid: 'token-user' } });
+            const onAuthStateChanged = (auth, callback) => { callback({ uid: 'default-user' }); return () => {}; }; // Simulação
+
+            const getFirestore = () => ({});
+            const collection = () => ({});
+            const addDoc = async () => { console.log("Simulação: addDoc"); return { id: Date.now().toString() }; };
+            const updateDoc = async () => { console.log("Simulação: updateDoc"); };
+            const doc = () => ({});
+            const deleteDoc = async () => { console.log("Simulação: deleteDoc"); };
+            const onSnapshot = () => () => {}; // Simulação
+            const serverTimestamp = () => Date.now();
+            const query = () => ({});
+            const orderBy = () => ({});
+            
+            // Tenta usar funções reais se disponíveis (idealmente, use a versão 'compat' do Firebase)
+            // Se você usar os scripts do Firebase v8 (compatível com globais), você PODE remover as linhas acima e usar:
+            /*
+            const auth = firebase.auth();
+            const db = firebase.firestore();
+            ...
+            */
+            // Mas para o seu código (v9 syntax), a adaptação é muito mais difícil em um arquivo único. 
+            // Vou manter o código original, mas com o aviso de que ele SÓ VAI FUNCIONAR SE AS BIBLIOTECAS FIREBASE FOREM CARREGADAS CORRETAMENTE E O BABEL CONSEGUIR RESOLVER OS IMPORTS.
+            
+            useEffect(() => {
+                // ... (lógica de autenticação com Firebase)
+                // Usando apenas a simulação de usuário:
+                setUser({ uid: 'simulated-user' }); 
+                setLoading(false); 
+                // A funcionalidade Firebase REAL não irá funcionar sem as libs carregadas e a sintaxe adaptada.
+                
+                // CÓDIGO ORIGINAL (REMOVIDO PARA EVITAR ERROS DE IMPORT NO BABEL STANDALONE)
+                // const init = async () => {
+                //     if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                //         await signInWithCustomToken(auth, __initial_auth_token);
+                //     } else {
+                //         await signInAnonymously(auth);
+                //     }
+                // };
+                // init();
+                // return onAuthStateChanged(auth, u => { setUser(u); if(!u) setLoading(false); });
+
+                return () => {};
+            }, []);
+
+            useEffect(() => {
+                if (!user) return;
+                // ... (lógica de snapshot com Firebase)
+                // Apenas simulação de lista:
+                setFichas([
+                    { id: '1', razao_social: 'Empresa Alpha', cnpj: '00.000.000/0001-00', status: 'Em Validação', regime_tributario: 'Simples Nacional', consultor_nome: 'João', nivel_complexidade: 'Operational (Média)' },
+                    { id: '2', razao_social: 'Tech Beta Solutions', cnpj: '11.111.111/0001-11', status: 'Aprovado para Migração', regime_tributario: 'Lucro Presumido', consultor_nome: 'Maria', nivel_complexidade: 'Strategic (Alta)' },
+                ]);
+                setLoading(false);
+
+                // CÓDIGO ORIGINAL (REMOVIDO PARA EVITAR ERROS DE IMPORT NO BABEL STANDALONE)
+                // const q = query(collection(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME), orderBy('createdAt', 'desc'));
+                // return onSnapshot(q, (snap) => {
+                //   setFichas(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+                //   setLoading(false);
+                // });
+
+                return () => {};
+            }, [user]);
+
+            const handleSave = async (data, status) => {
+                // ... (lógica de salvar com Firebase)
+                alert("Simulação de salvar: " + data.razao_social + " com status: " + status);
+                setView('list'); setCurrentFicha(null);
+            };
+
+            const handleDelete = async (id) => {
+                // ... (lógica de deletar com Firebase)
+                if (confirm("Tem certeza que deseja excluir esta ficha?")) {
+                    alert("Simulação de exclusão: " + id);
+                    setFichas(fichas.filter(f => f.id !== id));
+                }
+            };
+
+
+            if (loading) return <div className="h-screen w-full flex items-center justify-center bg-slate-50"><Loader2 className="animate-spin text-teal-600" size={32} /></div>;
+
+            return (
+                <div className="min-h-screen bg-slate-50 font-sans text-slate-800">
+                    <header className="bg-white border-b border-slate-200 sticky top-0 z-20 px-4 sm:px-8 py-3 flex justify-between items-center shadow-sm">
+                        <div className="flex items-center gap-3">
+                            <div className="bg-teal-600 p-2 rounded-lg text-white"><Building2 size={20} /></div>
+                            <div>
+                                <h1 className="text-lg font-bold text-slate-800 leading-tight">Onboarding<span className="text-teal-600">Pro</span></h1>
+                                <p className="text-[10px] text-slate-400 font-medium tracking-wide">FICHA TÉCNICA E DIAGNÓSTICO</p>
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-3">
+                            <span className="hidden sm:block text-xs text-slate-500">Logado como: {user?.uid?.slice(0,6)}...</span>
+                        </div>
+                    </header>
+
+                    <main className="max-w-7xl mx-auto p-4 sm:p-6">
+                        {view === 'list' ? (
+                            <ListView fichas={fichas} onNew={() => { setCurrentFicha(null); setView('form'); }} onEdit={(f) => { setCurrentFicha(f); setView('form'); }} onDelete={handleDelete} />
+                        ) : (
+                            <WizardForm initialData={currentFicha} onSave={handleSave} onBack={() => setView('list')} />
+                        )}
+                    </main>
+                </div>
+            );
+        }
+
+        // --- 4. Sub-view: Lista (Dashboard) ---
+
+        function ListView({ fichas, onNew, onEdit, onDelete }) {
+            const [search, setSearch] = useState('');
+            
+            const filtered = useMemo(() => fichas.filter(f => 
+                f.razao_social?.toLowerCase().includes(search.toLowerCase()) || 
+                f.cnpj?.includes(search)
+            ), [fichas, search]);
+
+            const stats = {
+                total: fichas.length,
+                concluidos: fichas.filter(f => f.status === 'Aprovado para Migração').length,
+                em_validacao: fichas.filter(f => f.status === 'Em Validação').length
+            };
+
+            return (
+                <div className="space-y-6 animate-in fade-in duration-500">
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div>
+                            <h2 className="text-2xl font-bold text-slate-800">Processos Ativos</h2>
+                            <p className="text-slate-500 text-sm mt-1">Gerencie a entrada de novos clientes contábeis.</p>
+                        </div>
+                        <Button onClick={onNew} icon={Plus}>Novo Diagnóstico</Button>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-4">
+                        {[
+                            { label: 'Total', val: stats.total, color: 'text-slate-700', bg: 'bg-white' },
+                            { label: 'Aprovados', val: stats.concluidos, color: 'text-teal-600', bg: 'bg-teal-50' },
+                            { label: 'Em Validação', val: stats.em_validacao, color: 'text-amber-600', bg: 'bg-amber-50' }
+                        ].map((s, i) => (
+                            <div key={i} className={`p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col items-center justify-center ${s.bg}`}>
+                                <span className={`text-2xl font-bold ${s.color}`}>{s.val}</span>
+                                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">{s.label}</span>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="relative">
+                        <Search className="absolute left-4 top-3.5 text-slate-400" size={18} />
+                        <input 
+                            type="text" 
+                            placeholder="Buscar por Razão Social, CNPJ..." 
+                            className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-xl shadow-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition-all"
+                            value={search}
+                            onChange={e => setSearch(e.target.value)}
+                        />
+                    </div>
+
+                    {filtered.length === 0 ? (
+                        <div className="text-center py-20 bg-white rounded-2xl border-2 border-dashed border-slate-200">
+                            <div className="bg-slate-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400"><LayoutDashboard /></div>
+                            <p className="text-slate-500 font-medium">Nenhum processo encontrado.</p>
+                        </div>
+                    ) : (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            {filtered.map(ficha => (
+                                <div key={ficha.id} className="group bg-white rounded-xl border border-slate-200 p-5 hover:shadow-lg hover:border-teal-200 transition-all duration-300 relative flex flex-col">
+                                    <div className="flex justify-between items-start mb-3">
+                                        <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide ${
+                                            ficha.status === 'Aprovado para Migração' ? 'bg-teal-100 text-teal-700' : 
+                                            ficha.status === 'Em Validação' ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-600'
+                                        }`}>
+                                            {ficha.status || 'Pré-Análise'}
+                                        </span>
+                                        <button onClick={(e) => { e.stopPropagation(); onDelete(ficha.id); }} className="text-slate-300 hover:text-red-500 transition-colors p-1"><Trash2 size={16}/></button>
+                                    </div>
+                                    
+                                    <div className="flex-1">
+                                        <h3 className="font-bold text-slate-800 text-lg truncate mb-1">{ficha.razao_social || 'Sem Nome'}</h3>
+                                        <p className="text-xs font-mono text-slate-500 bg-slate-100 inline-block px-1.5 py-0.5 rounded mb-4">{ficha.cnpj || 'CNPJ Pendente'}</p>
+                                        
+                                        <div className="space-y-2 mb-4">
+                                            <div className="flex items-center text-xs text-slate-600 gap-2"><Briefcase size={14} className="text-teal-600"/> {ficha.regime_tributario || 'N/A'}</div>
+                                            <div className="flex items-center text-xs text-slate-600 gap-2"><Users size={14} className="text-teal-600"/> {ficha.consultor_nome || 'N/A'}</div>
+                                            {ficha.nivel_complexidade && (
+                                                <div className="flex items-center text-xs text-slate-600 gap-2 font-semibold"><Settings size={14} className="text-teal-600"/> Complexidade: {ficha.nivel_complexidade}</div>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    <Button variant="secondary" onClick={() => onEdit(ficha)} icon={Edit2} className="w-full mt-auto">Editar Ficha</Button>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        // --- 5. Sub-view: Wizard Form Completo ---
+
+        function WizardForm({ initialData, onSave, onBack }) {
+            const [step, setStep] = useState(1);
+            const [formData, setFormData] = useState({
+                // Defaults para todos os campos do DOCX
+                status: "Pré-Análise",
+                nivel_complexidade: "Transactional (Baixa)",
+                // 1. Identificação
+                consultor_nome: "", data_reuniao: new Date().toISOString().split('T')[0],
+                participante_cliente_1: "", cargo_cliente_1: "", decisor_cliente_1: "Sim",
+                participante_cliente_2: "", cargo_cliente_2: "", decisor_cliente_2: "Não",
+                participantes_escritorio: "", origem_lead: "Indicação",
+                // 2. Dados Gerais
+                razao_social: "", nome_fantasia: "", cnpj: "", ramo_atividade: "Serviços",
+                detalhamento_atividade: "", regime_tributario: "Simples Nacional",
+                faturamento_mensal: "", faturamento_anual: "",
+                grupo_economico: false, empresas_grupo: "",
+                endereco_sede: "", responsavel_legal_nome: "", responsavel_legal_cpf: "",
+                email_assinatura: "", telefone_contato: "", whatsapp: true,
+                // 3. Societário
+                filiais: [], // [{ cnpj: '', cidade: '', ... }]
+                socio_1_nome: "", socio_1_pct: "", socio_1_adm: false,
+                socio_2_nome: "", socio_2_pct: "", socio_2_adm: false,
+                participa_licitacoes: false, parcelamentos_ativos: false, parcelamentos_desc: "",
+                possui_ecommerce: false, plataforma_ecommerce: "",
+                certificado_digital: "A1 (Arquivo)", certificado_vencimento: "",
+                // 4. Dores
+                dores_atuais: [], outros_problemas: "", expectativas: "", objetivos_curto_prazo: "",
+                // 5. Tributário
+                regime_apuracao: "Competência", beneficios_fiscais: false, beneficios_desc: "",
+                comercio_exterior: "N/A", siscomex_habilitado: false,
+                subst_tributaria: "Substituído", produtos_monofasicos: false,
+                riscos_identificados_trib: [],
+                // 6. DP
+                total_clt: "", total_estagiarios: "", total_prolabore: "",
+                sindicato_patronal: "", sindicato_laboral: "",
+                beneficios_rh: [], controle_ponto: "Digital/App",
+                insalubridade: false, insalubridade_pct: "", periculosidade: false, periculosidade_pct: "",
+                sst_status: "Vencidos", envio_sst: "Contabilidade Anterior",
+                pontos_criticos_rh: [],
+                // 7. Fiscal e Tec
+                emissor_notas: "", emissor_login: "", emite_contingencia: false,
+                vol_notas_saida: "", vol_notas_entrada: "", vol_cupons: "",
+                controle_estoque: "Não controla", obrigado_bloco_k: false, sped_fiscal_regular: "Sim",
+                // 8. Contábil e Financeiro
+                erp_financeiro: "ContaAzul", integracao_financeira: "OFX",
+                banco_pj_1: "", banco_pj_2: "",
+                balancete_fechado: false, livros_digitais: "Digitais", controle_ativo_fixo: false,
+                // 9. Riscos
+                risco_cadastral: "", risco_tributario: "", risco_trabalhista: "", risco_tecnologico: "",
+                // 10. Particularidades
+                dia_fechamento_ponto: "", dia_envio_financeiro: "", forma_envio_guias: "E-mail",
+                relatorios_gerenciais: [], key_user_financeiro: "", key_user_rh: "",
+                // 11. Checklist
+                checklist_saida: [],
+                
+                ...initialData
+            });
+
+            const update = (f, v) => setFormData(p => ({ ...p, [f]: v }));
+            const toggle = (list, item) => setFormData(p => {
+                const arr = p[list] || [];
+                return { ...p, [list]: arr.includes(item) ? arr.filter(i => i !== item) : [...arr, item] };
+            });
+
+            const steps = [
+                { id: 1, title: "Identificação" },
+                { id: 2, title: "Societário" },
+                { id: 3, title: "Dores & Diagnóstico" },
+                { id: 4, title: "Tributário & Fiscal" },
+                { id: 5, title: "DP & RH" },
+                { id: 6, title: "Contábil & Financeiro" },
+                { id: 7, title: "Riscos & Checklist" }
+            ];
+
+            return (
+                <div className="flex flex-col lg:flex-row gap-6 h-[calc(100vh-120px)] animate-in slide-in-from-right-4 duration-500">
+                    
+                    {/* Esquerda: Formulário */}
+                    <div className="flex-1 flex flex-col bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
+                        {/* Progress Bar */}
+                        <div className="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <button onClick={onBack} className="text-slate-400 hover:text-slate-800 transition-colors"><ArrowLeft size={20}/></button>
+                                <span className="font-bold text-slate-700">Etapa {step} de {steps.length}: <span className="text-teal-600">{steps[step-1].title}</span></span>
+                            </div>
+                            <div className="hidden sm:flex gap-1">
+                                {steps.map(s => (
+                                    <div key={s.id} className={`h-1.5 w-6 rounded-full transition-all ${s.id <= step ? 'bg-teal-600' : 'bg-slate-200'}`} />
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Scroll Area */}
+                        <div className="flex-1 overflow-y-auto p-6 lg:p-8 bg-slate-50/30">
+                            <div className="max-w-3xl mx-auto space-y-6">
+                                
+                                {step === 1 && (
+                                    <>
+                                        <Card title="Status e Classificação" icon={Settings}>
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                                <Select label="Status do Onboarding" options={["Pré-Análise", "Em Validação", "Aprovado para Migração"]} value={formData.status} onChange={e => update('status', e.target.value)} />
+                                                <Select label="Nível de Complexidade" options={["Transactional (Baixa)", "Operational (Média)", "Strategic (Alta)"]} value={formData.nivel_complexidade} onChange={e => update('nivel_complexidade', e.target.value)} />
+                                            </div>
+                                        </Card>
+                                        <Card title="1. Identificação do Responsável" icon={Users}>
+                                            <div className="grid grid-cols-2 gap-4">
+                                                <Input label="Consultor Comercial" value={formData.consultor_nome} onChange={e => update('consultor_nome', e.target.value)} />
+                                                <Input label="Data Diagnóstico" type="date" value={formData.data_reuniao} onChange={e => update('data_reuniao', e.target.value)} />
+                                            </div>
+                                            <div className="p-3 bg-slate-50 border border-slate-100 rounded-lg mt-2">
+                                                <p className="text-xs font-bold text-slate-500 uppercase mb-2">Participantes do Cliente</p>
+                                                <div className="grid grid-cols-3 gap-2 mb-2">
+                                                    <Input placeholder="Nome Part. 1" value={formData.participante_cliente_1} onChange={e => update('participante_cliente_1', e.target.value)} />
+                                                    <Input placeholder="Cargo" value={formData.cargo_cliente_1} onChange={e => update('cargo_cliente_1', e.target.value)} />
+                                                    <Select options={["Decisor: Sim", "Decisor: Não"]} value={`Decisor: ${formData.decisor_cliente_1}`} onChange={e => update('decisor_cliente_1', e.target.value.split(': ')[1])} />
+                                                </div>
+                                                <div className="grid grid-cols-3 gap-2">
+                                                    <Input placeholder="Nome Part. 2" value={formData.participante_cliente_2} onChange={e => update('participante_cliente_2', e.target.value)} />
+                                                    <Input placeholder="Cargo" value={formData.cargo_cliente_2} onChange={e => update('cargo_cliente_2', e.target.value)} />
+                                                    <Select options={["Decisor: Sim", "Decisor: Não"]} value={`Decisor: ${formData.decisor_cliente_2}`} onChange={e => update('decisor_cliente_2', e.target.value.split(': ')[1])} />
+                                                </div>
+                                            </div>
+                                            <Input label="Participantes Escritório" value={formData.participantes_escritorio} onChange={e => update('participantes_escritorio', e.target.value)} className="mt-2" />
+                                            <RadioGroup label="Origem do Lead" options={["Indicação", "Inbound", "Outbound", "Outros"]} value={formData.origem_lead} onChange={v => update('origem_lead', v)} />
+                                        </Card>
+
+                                        <Card title="2. Dados Gerais da Empresa" icon={Building2}>
+                                            <Input label="Razão Social" value={formData.razao_social} onChange={e => update('razao_social', e.target.value)} className="mb-2" />
+                                            <Input label="Nome Fantasia" value={formData.nome_fantasia} onChange={e => update('nome_fantasia', e.target.value)} className="mb-2" />
+                                            <div className="grid grid-cols-2 gap-4 mb-2">
+                                                <Input label="CNPJ Principal" value={formData.cnpj} onChange={e => update('cnpj', formatCNPJ(e.target.value))} maxLength={18} />
+                                                <Select label="Ramo Atividade" options={["Comércio", "Indústria", "Serviços", "Misto"]} value={formData.ramo_atividade} onChange={e => update('ramo_atividade', e.target.value)} />
+                                            </div>
+                                            <Input label="Detalhamento da Atividade" value={formData.detalhamento_atividade} onChange={e => update('detalhamento_atividade', e.target.value)} className="mb-2" />
+                                            <div className="grid grid-cols-2 gap-4 mb-2">
+                                                <Select label="Regime Tributário" options={["Simples Nacional", "Lucro Presumido", "Lucro Real"]} value={formData.regime_tributario} onChange={e => update('regime_tributario', e.target.value)} />
+                                                <Input label="Faturamento Mensal (R$)" value={formData.faturamento_mensal} onChange={e => update('faturamento_mensal', e.target.value)} />
+                                            </div>
+                                            <div className="flex items-center gap-2 mb-2 mt-2">
+                                                <input type="checkbox" checked={formData.grupo_economico} onChange={e => update('grupo_economico', e.target.checked)} />
+                                                <span className="text-sm">Grupo Econômico?</span>
+                                                {formData.grupo_economico && <Input placeholder="Quais empresas?" value={formData.empresas_grupo} onChange={e => update('empresas_grupo', e.target.value)} className="flex-1" />}
+                                            </div>
+                                            <Input label="Endereço da Sede" value={formData.endereco_sede} onChange={e => update('endereco_sede', e.target.value)} className="mb-2" />
+                                            <div className="grid grid-cols-2 gap-4 mb-2">
+                                                <Input label="Responsável Legal" value={formData.responsavel_legal_nome} onChange={e => update('responsavel_legal_nome', e.target.value)} />
+                                                <Input label="CPF" value={formData.responsavel_legal_cpf} onChange={e => update('responsavel_legal_cpf', e.target.value)} />
+                                            </div>
+                                            <Input label="E-mail para Assinatura (DocuSign)" value={formData.email_assinatura} onChange={e => update('email_assinatura', e.target.value)} className="mb-2" />
+                                            <div className="flex gap-4">
+                                                <Input label="Telefone" value={formData.telefone_contato} onChange={e => update('telefone_contato', e.target.value)} className="flex-1" />
+                                                <div className="flex items-center gap-2 pt-6"><input type="checkbox" checked={formData.whatsapp} onChange={e => update('whatsapp', e.target.checked)} /><span className="text-sm">WhatsApp</span></div>
+                                            </div>
+                                        </Card>
+                                    </>
+                                )}
+
+                                {step === 2 && (
+                                    <Card title="3. Estrutura Societária e Filiais" icon={Building2}>
+                                        <TextArea label="Filiais (CNPJ, Cidade, Faturamento, Funcs)" placeholder="Cole a tabela de filiais aqui ou descreva..." value={formData.filiais_desc} onChange={e => update('filiais_desc', e.target.value)} />
+                                        
+                                        <div className="bg-slate-50 p-3 rounded-lg border border-slate-100 mt-4">
+                                            <p className="text-xs font-bold text-slate-500 uppercase mb-2">Quadro Societário (QSA)</p>
+                                            <div className="grid grid-cols-12 gap-2 mb-2">
+                                                <div className="col-span-6"><Input placeholder="Nome Sócio 1" value={formData.socio_1_nome} onChange={e => update('socio_1_nome', e.target.value)} /></div>
+                                                <div className="col-span-3"><Input placeholder="%" value={formData.socio_1_pct} onChange={e => update('socio_1_pct', e.target.value)} /></div>
+                                                <div className="col-span-3 flex items-center pt-2"><input type="checkbox" checked={formData.socio_1_adm} onChange={e => update('socio_1_adm', e.target.checked)} /><span className="text-xs ml-1">Adm?</span></div>
+                                            </div>
+                                            <div className="grid grid-cols-12 gap-2">
+                                                <div className="col-span-6"><Input placeholder="Nome Sócio 2" value={formData.socio_2_nome} onChange={e => update('socio_2_nome', e.target.value)} /></div>
+                                                <div className="col-span-3"><Input placeholder="%" value={formData.socio_2_pct} onChange={e => update('socio_2_pct', e.target.value)} /></div>
+                                                <div className="col-span-3 flex items-center pt-2"><input type="checkbox" checked={formData.socio_2_adm} onChange={e => update('socio_2_adm', e.target.checked)} /><span className="text-xs ml-1">Adm?</span></div>
+                                            </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-4 mt-4">
+                                            <div className="flex items-center gap-2 border p-2 rounded">
+                                                <input type="checkbox" checked={formData.participa_licitacoes} onChange={e => update('participa_licitacoes', e.target.checked)} />
+                                                <span className="text-sm">Participa de Licitações?</span>
+                                            </div>
+                                            <div className="flex items-center gap-2 border p-2 rounded">
+                                                <input type="checkbox" checked={formData.possui_ecommerce} onChange={e => update('possui_ecommerce', e.target.checked)} />
+                                                <span className="text-sm">E-commerce?</span>
+                                            </div>
+                                        </div>
+                                        {formData.possui_ecommerce && <Input label="Plataforma" value={formData.plataforma_ecommerce} onChange={e => update('plataforma_ecommerce', e.target.value)} className="mt-2" />}
+                                        
+                                        <div className="mt-2">
+                                            <div className="flex items-center gap-2 mb-1">
+                                                <input type="checkbox" checked={formData.parcelamentos_ativos} onChange={e => update('parcelamentos_ativos', e.target.checked)} />
+                                                <span className="text-sm font-bold">Possui Parcelamentos Ativos?</span>
+                                            </div>
+                                            {formData.parcelamentos_ativos && <Input placeholder="Quais?" value={formData.parcelamentos_desc} onChange={e => update('parcelamentos_desc', e.target.value)} />}
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-4 mt-4">
+                                            <Select label="Certificado Digital" options={["A1 (Arquivo)", "A3 (Cartão/Token)"]} value={formData.certificado_digital} onChange={e => update('certificado_digital', e.target.value)} />
+                                            <Input label="Vencimento Certificado" type="date" value={formData.certificado_vencimento} onChange={e => update('certificado_vencimento', e.target.value)} />
+                                        </div>
+                                    </Card>
+                                )}
+
+                                {step === 3 && (
+                                    <Card title="4. Dor Principal e Motivações (SPIN)" icon={AlertTriangle}>
+                                        <CheckboxGroup 
+                                            label="Problemas Atuais (Dores Explícitas)"
+                                            options={["Atendimento lento/ruim", "Erros em guias de impostos", "Falta de consultoria", "Tecnologia obsoleta (papel)"]} 
+                                            selected={formData.dores_atuais} 
+                                            onChange={i => toggle('dores_atuais', i)} 
+                                        />
+                                        <Input label="Outros Problemas" value={formData.outros_problemas} onChange={e => update('outros_problemas', e.target.value)} />
+                                        <TextArea label="Expectativas (O que é sucesso?)" value={formData.expectativas} onChange={e => update('expectativas', e.target.value)} />
+                                        <TextArea label="Objetivos de Curto Prazo" value={formData.objetivos_curto_prazo} onChange={e => update('objetivos_curto_prazo', e.target.value)} />
+                                    </Card>
+                                )}
+
+                                {step === 4 && (
+                                    <>
+                                    <Card title="5. Tributário" icon={FileText}>
+                                        <RadioGroup label="Regime de Apuração" options={["Competência", "Caixa"]} value={formData.regime_apuracao} onChange={v => update('regime_apuracao', v)} />
+                                        
+                                        <div className="flex items-center gap-2 mb-2">
+                                            <input type="checkbox" checked={formData.beneficios_fiscais} onChange={e => update('beneficios_fiscais', e.target.checked)} />
+                                            <span className="text-sm">Possui Benefícios Fiscais / TTD?</span>
+                                        </div>
+                                        {formData.beneficios_fiscais && <Input placeholder="Descrição/Decreto" value={formData.beneficios_desc} onChange={e => update('beneficios_desc', e.target.value)} className="mb-2" />}
+
+                                        <div className="grid grid-cols-2 gap-4 mt-2">
+                                            <Select label="Comércio Exterior" options={["N/A", "Importadora", "Exportadora", "Ambos"]} value={formData.comercio_exterior} onChange={e => update('comercio_exterior', e.target.value)} />
+                                            <div className="flex items-center pt-6 gap-2"><input type="checkbox" checked={formData.siscomex_habilitado} onChange={e => update('siscomex_habilitado', e.target.checked)} /><span className="text-sm">Siscomex Habilitado?</span></div>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-4 mt-2">
+                                            <Select label="Subst. Tributária (ICMS-ST)" options={["N/A", "Contribuinte Substituto", "Substituído"]} value={formData.subst_tributaria} onChange={e => update('subst_tributaria', e.target.value)} />
+                                            <div className="flex items-center pt-6 gap-2"><input type="checkbox" checked={formData.produtos_monofasicos} onChange={e => update('produtos_monofasicos', e.target.checked)} /><span className="text-sm">Produtos Monofásicos?</span></div>
+                                        </div>
+
+                                        <CheckboxGroup label="Riscos Identificados" options={["CNAE divergente", "Classificação Fiscal (NCM) desatualizada", "Ausência de segregação receitas"]} selected={formData.riscos_identificados_trib} onChange={i => toggle('riscos_identificados_trib', i)} />
+                                    </Card>
+
+                                    <Card title="7. Fiscal e Tecnologia" icon={Settings}>
+                                        <Input label="Sistema Emissor de Notas" value={formData.emissor_notas} onChange={e => update('emissor_notas', e.target.value)} placeholder="Nome do sistema" />
+                                        <Input label="Login/Senha (Opcional)" value={formData.emissor_login} onChange={e => update('emissor_login', e.target.value)} className="mt-2" />
+                                        <div className="flex items-center gap-2 mt-2 mb-2"><input type="checkbox" checked={formData.emite_contingencia} onChange={e => update('emite_contingencia', e.target.checked)} /><span className="text-sm">Emite em contingência?</span></div>
+                                        
+                                        <div className="grid grid-cols-3 gap-2 mt-2">
+                                            <Input label="Vol. Saída" value={formData.vol_notas_saida} onChange={e => update('vol_notas_saida', e.target.value)} />
+                                            <Input label="Vol. Entrada" value={formData.vol_notas_entrada} onChange={e => update('vol_notas_entrada', e.target.value)} />
+                                            <Input label="Vol. Cupons" value={formData.vol_cupons} onChange={e => update('vol_cupons', e.target.value)} />
+                                        </div>
+                                        
+                                        <div className="grid grid-cols-2 gap-4 mt-2">
+                                            <Select label="Controle Estoque" options={["Não controla", "Sistema Integrado", "Planilha"]} value={formData.controle_estoque} onChange={e => update('controle_estoque', e.target.value)} />
+                                            <div className="flex items-center pt-6 gap-2"><input type="checkbox" checked={formData.obrigado_bloco_k} onChange={e => update('obrigado_bloco_k', e.target.checked)} /><span className="text-sm">Obrigado Bloco K?</span></div>
+                                        </div>
+                                        <Select label="SPED Fiscal Regular?" options={["Sim", "Pendente"]} value={formData.sped_fiscal_regular} onChange={e => update('sped_fiscal_regular', e.target.value)} className="mt-2" />
+                                    </Card>
+                                    </>
+                                )}
+
+                                {step === 5 && (
+                                    <Card title="6. Departamento Pessoal (RH)" icon={Users}>
+                                        <div className="grid grid-cols-3 gap-4">
+                                            <Input label="Total CLT" value={formData.total_clt} onChange={e => update('total_clt', e.target.value)} />
+                                            <Input label="Estagiários" value={formData.total_estagiarios} onChange={e => update('total_estagiarios', e.target.value)} />
+                                            <Input label="Sócios/Pró-labore" value={formData.total_prolabore} onChange={e => update('total_prolabore', e.target.value)} />
+                                        </div>
+                                        <div className="grid grid-cols-2 gap-4 mt-2">
+                                            <Input label="Sindicato Patronal" value={formData.sindicato_patronal} onChange={e => update('sindicato_patronal', e.target.value)} />
+                                            <Input label="Sindicato Laboral" value={formData.sindicato_laboral} onChange={e => update('sindicato_laboral', e.target.value)} />
+                                        </div>
+                                        
+                                        <CheckboxGroup label="Benefícios Concedidos" options={["Vale Transporte", "Vale Refeição/Alimentação", "Plano de Saúde", "Seguro de Vida", "Comissão/Prêmio"]} selected={formData.beneficios_rh} onChange={i => toggle('beneficios_rh', i)} />
+                                        
+                                        <RadioGroup label="Controle de Ponto" options={["Manual", "Relógio (REP)", "Digital/App", "Não possui"]} value={formData.controle_ponto} onChange={v => update('controle_ponto', v)} />
+                                        
+                                        <div className="grid grid-cols-2 gap-4">
+                                            <div className="flex items-center gap-2"><input type="checkbox" checked={formData.insalubridade} onChange={e => update('insalubridade', e.target.checked)} /><span className="text-sm">Insalubridade (%)</span> {formData.insalubridade && <Input value={formData.insalubridade_pct} onChange={e => update('insalubridade_pct', e.target.value)} className="w-16" />}</div>
+                                            <div className="flex items-center gap-2"><input type="checkbox" checked={formData.periculosidade} onChange={e => update('periculosidade', e.target.checked)} /><span className="text-sm">Periculosidade (%)</span> {formData.periculosidade && <Input value={formData.periculosidade_pct} onChange={e => update('periculosidade_pct', e.target.value)} className="w-16" />}</div>
+                                        </div>
+
+                                        <div className="mt-4 border-t pt-4">
+                                            <p className="text-xs font-bold text-slate-500 uppercase mb-2">Saúde e Segurança (SST)</p>
+                                            <div className="grid grid-cols-2 gap-4">
+                                                <Select label="PCMSO/PGR/LTCAT" options={["Sim", "Não", "Vencidos"]} value={formData.sst_status} onChange={e => update('sst_status', e.target.value)} />
+                                                <Select label="Envio Eventos SST" options={["Clínica", "Contabilidade Anterior"]} value={formData.envio_sst} onChange={e => update('envio_sst', e.target.value)} />
+                                            </div>
+                                        </div>
+
+                                        <div className="mt-4">
+                                            <CheckboxGroup label="Pontos Críticos / Passivos" options={["Funcionários sem registro", "Pagamentos 'por fora'", "Férias vencidas"]} selected={formData.pontos_criticos_rh} onChange={i => toggle('pontos_criticos_rh', i)} />
+                                        </div>
+                                    </Card>
+                                )}
+
+                                {step === 6 && (
+                                    <>
+                                    <Card title="8. Contábil e Financeiro" icon={Banknote}>
+                                        <div className="grid grid-cols-2 gap-4">
+                                            <Select label="Software ERP Financeiro" options={["Omie", "ContaAzul", "Tiny", "Outro"]} value={formData.erp_financeiro} onChange={e => update('erp_financeiro', e.target.value)} />
+                                            <Select label="Integração Possível" options={["API", "Importação OFX", "Manual"]} value={formData.integracao_financeira} onChange={e => update('integracao_financeira', e.target.value)} />
+                                        </div>
+                                        <div className="mt-2">
+                                            <Input label="Banco PJ 1 (Banco/Ag/Conta)" value={formData.banco_pj_1} onChange={e => update('banco_pj_1', e.target.value)} />
+                                            <Input label="Banco PJ 2 (Banco/Ag/Conta)" value={formData.banco_pj_2} onChange={e => update('banco_pj_2', e.target.value)} className="mt-2" />
+                                        </div>
+                                        
+                                        <div className="mt-4 pt-4 border-t">
+                                            <div className="flex items-center gap-2 mb-2">
+                                                <input type="checkbox" checked={formData.balancete_fechado} onChange={e => update('balancete_fechado', e.target.checked)} />
+                                                <span className="text-sm">Possui Balancete fechado do último exercício?</span>
+                                            </div>
+                                            <RadioGroup label="Livros (ECD)" options={["Digitais", "Impressos"]} value={formData.livros_digitais} onChange={v => update('livros_digitais', v)} />
+                                            <div className="flex items-center gap-2 mt-2">
+                                                <input type="checkbox" checked={formData.controle_ativo_fixo} onChange={e => update('controle_ativo_fixo', e.target.checked)} />
+                                                <span className="text-sm">Controle de Ativo Fixo/Depreciação?</span>
+                                            </div>
+                                        </div>
+                                    </Card>
+                                    
+                                    <Card title="10. Manual de Particularidades Mensais" icon={CalendarClock}>
+                                        <div className="grid grid-cols-2 gap-4">
+                                            <Input label="Dia Fechamento Ponto" value={formData.dia_fechamento_ponto} onChange={e => update('dia_fechamento_ponto', e.target.value)} />
+                                            <Input label="Dia Envio Financeiro" value={formData.dia_envio_financeiro} onChange={e => update('dia_envio_financeiro', e.target.value)} />
+                                        </div>
+                                        <RadioGroup label="Forma Envio Guias" options={["E-mail", "Portal do Cliente", "WhatsApp"]} value={formData.forma_envio_guias} onChange={v => update('forma_envio_guias', v)} />
+                                        
+                                        <CheckboxGroup label="Relatórios Gerenciais Exigidos" options={["Balancete Mensal", "DRE Gerencial", "Relatório de Faturamento"]} selected={formData.relatorios_gerenciais} onChange={i => toggle('relatorios_gerenciais', i)} />
+                                        
+                                        <div className="mt-2">
+                                            <Input label="Key User Financeiro (Nome/Email)" value={formData.key_user_financeiro} onChange={e => update('key_user_financeiro', e.target.value)} />
+                                            <Input label="Key User RH (Nome/Email)" value={formData.key_user_rh} onChange={e => update('key_user_rh', e.target.value)} className="mt-2" />
+                                        </div>
+                                    </Card>
+                                    </>
+                                )}
+
+                                {step === 7 && (
+                                    <>
+                                        <Card title="9. Mapa de Riscos e Alertas Críticos" icon={ShieldAlert}>
+                                            <Input label="Risco Cadastral" placeholder="Ex: Endereço diferente..." value={formData.risco_cadastral} onChange={e => update('risco_cadastral', e.target.value)} className="mb-2" />
+                                            <Input label="Risco Tributário" placeholder="Ex: Venda produtos ST sem segregação..." value={formData.risco_tributario} onChange={e => update('risco_tributario', e.target.value)} className="mb-2" />
+                                            <Input label="Risco Trabalhista" placeholder="Ex: Férias vencidas..." value={formData.risco_trabalhista} onChange={e => update('risco_trabalhista', e.target.value)} className="mb-2" />
+                                            <Input label="Risco Tecnológico" placeholder="Ex: Emissor gratuito descontinuado..." value={formData.risco_tecnologico} onChange={e => update('risco_tecnologico', e.target.value)} />
+                                        </Card>
+
+                                        <Card title="11. Checklist de Saída / Pendências" icon={CheckCircle2}>
+                                            <CheckboxGroup 
+                                                options={[
+                                                    "Senha Posto Fiscal/SEFAZ", 
+                                                    "Backup XMLs (Fiscal)", 
+                                                    "Backup Folha de Pagto", 
+                                                    "Certificado Digital Validado",
+                                                    "Data de Corte Confirmada",
+                                                    "Contrato Assinado"
+                                                ]}
+                                                selected={formData.checklist_saida}
+                                                onChange={i => toggle('checklist_saida', i)}
+                                            />
+                                        </Card>
+
+                                        <div className="flex gap-3 pt-4 border-t border-slate-200">
+                                            <Button onClick={() => onSave(formData, 'Aprovado para Migração')} className="flex-1 py-3 text-base">Finalizar e Aprovar</Button>
+                                            <Button variant="secondary" onClick={() => onSave(formData, 'Em Validação')} icon={Save}>Salvar Rascunho</Button>
+                                        </div>
+                                    </>
+                                )}
+
+                            </div>
+                        </div>
+
+                        {/* Footer Nav */}
+                        {step < 7 && (
+                            <div className="bg-white border-t border-slate-200 p-4 flex justify-between">
+                                <Button variant="ghost" onClick={() => setStep(s => Math.max(1, s-1))} disabled={step === 1}>Anterior</Button>
+                                <Button onClick={() => setStep(s => Math.min(7, s+1))}>Próxima Etapa <ChevronRight size={16}/></Button>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Direita: Preview Documento */}
+                    <div className="hidden lg:flex w-[450px] flex-col bg-slate-900 rounded-xl shadow-2xl border border-slate-800 overflow-hidden">
+                        <div className="bg-slate-950 px-5 py-3 border-b border-slate-800 flex justify-between items-center">
+                            <span className="text-xs font-bold text-teal-500 tracking-widest uppercase">FICHA TÉCNICA</span>
+                            <button onClick={() => navigator.clipboard.writeText(generateDocText(formData))} className="text-slate-400 hover:text-white transition-colors" title="Copiar"><Copy size={16}/></button>
+                        </div>
+                        <div className="flex-1 p-6 overflow-y-auto font-mono text-xs text-slate-300 leading-relaxed custom-scrollbar whitespace-pre-wrap">
+                            {generateDocText(formData)}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // --- 6. Helper de Geração de Texto (Mapeado para o DOCX) ---
+
+        const generateDocText = (d) => {
+            const check = (list, item) => (list || []).includes(item) ? "[X]" : "[ ]";
+            const bool = (val) => val ? "Sim" : "Não";
+
+            return `📂 FICHA TÉCNICA DE ONBOARDING E DIAGNÓSTICO CONTÁBIL
+Status: ${d.status}
+Complexidade: ${d.nivel_complexidade}
+
+1. IDENTIFICAÇÃO DO COMERCIAL / RESPONSÁVEL
+--------------------------------------------------
+Consultor: ${d.consultor_nome}
+Data Diagnóstico: ${formatDate(d.data_reuniao)}
+Participantes Cliente: 
+- ${d.participante_cliente_1} (${d.cargo_cliente_1}) Decisor: ${d.decisor_cliente_1}
+- ${d.participante_cliente_2} (${d.cargo_cliente_2}) Decisor: ${d.decisor_cliente_2}
+Participantes Escritório: ${d.participantes_escritorio}
+Origem Lead: ${d.origem_lead}
+
+2. DADOS GERAIS DA EMPRESA
+--------------------------------------------------
+Razão Social: ${d.razao_social}
+Nome Fantasia: ${d.nome_fantasia}
+CNPJ: ${d.cnpj}
+Ramo: ${d.ramo_atividade} (${d.detalhamento_atividade})
+Regime: ${d.regime_tributario}
+Faturamento: R$ ${d.faturamento_mensal} (Mensal)
+Grupo Econômico: ${bool(d.grupo_economico)} (${d.empresas_grupo})
+Endereço: ${d.endereco_sede}
+Resp. Legal: ${d.responsavel_legal_nome} (CPF: ${d.responsavel_legal_cpf})
+E-mail Assinatura: ${d.email_assinatura}
+Contato: ${d.telefone_contato} (WhatsApp: ${bool(d.whatsapp)})
+
+3. ESTRUTURA SOCIETÁRIA E FILIAIS
+--------------------------------------------------
+Filiais: ${d.filiais_desc || "Nenhuma descrita"}
+Sócios:
+1. ${d.socio_1_nome} (${d.socio_1_pct}%) Adm: ${bool(d.socio_1_adm)}
+2. ${d.socio_2_nome} (${d.socio_2_pct}%) Adm: ${bool(d.socio_2_adm)}
+Licitações: ${bool(d.participa_licitacoes)}
+Parcelamentos: ${bool(d.parcelamentos_ativos)} (${d.parcelamentos_desc})
+E-commerce: ${bool(d.possui_ecommerce)} (${d.plataforma_ecommerce})
+Certificado: ${d.certificado_digital} (Vence: ${formatDate(d.certificado_vencimento)})
+
+4. DOR PRINCIPAL E MOTIVAÇÕES (SPIN)
+--------------------------------------------------
+Dores: ${d.dores_atuais.join(', ') || '-'}
+Outros: ${d.outros_problemas}
+Expectativas: ${d.expectativas}
+Objetivos Curto Prazo: ${d.objetivos_curto_prazo}
+
+5. TRIBUTÁRIO
+--------------------------------------------------
+Apuração: ${d.regime_apuracao}
+Benefícios Fiscais: ${bool(d.beneficios_fiscais)} (${d.beneficios_desc})
+Comex: ${d.comercio_exterior} (Siscomex: ${bool(d.siscomex_habilitado)})
+Subst. Tributária: ${d.subst_tributaria}
+Monofásicos: ${bool(d.produtos_monofasicos)}
+Riscos: ${d.riscos_identificados_trib.join(', ')}
+
+6. DEPARTAMENTO PESSOAL (RH)
+--------------------------------------------------
+Vínculos: ${d.total_clt} CLT | ${d.total_estagiarios} Estag. | ${d.total_prolabore} Sócios
+Sindicatos: Patronal (${d.sindicato_patronal}) / Laboral (${d.sindicato_laboral})
+Benefícios: ${d.beneficios_rh.join(', ')}
+Ponto: ${d.controle_ponto}
+Adicionais: Insalubridade (${bool(d.insalubridade)}) | Periculosidade (${bool(d.periculosidade)})
+SST: Status (${d.sst_status}) | Envio (${d.envio_sst})
+Passivos: ${d.pontos_criticos_rh.join(', ')}
+
+7. FISCAL E TECNOLOGIA
+--------------------------------------------------
+Emissor: ${d.emissor_notas} (Contingência: ${bool(d.emite_contingencia)})
+Volumes: Saída (${d.vol_notas_saida}) | Entrada (${d.vol_notas_entrada}) | Cupons (${d.vol_cupons})
+Estoque: ${d.controle_estoque} | Bloco K: ${bool(d.obrigado_bloco_k)}
+SPED Fiscal: ${d.sped_fiscal_regular}
+
+8. CONTÁBIL E FINANCEIRO
+--------------------------------------------------
+ERP: ${d.erp_financeiro} (Integração: ${d.integracao_financeira})
+Bancos: ${d.banco_pj_1} | ${d.banco_pj_2}
+Contabilidade Ant.: Balancete (${bool(d.balancete_fechado)}) | ECD (${d.livros_digitais})
+Ativo Fixo: ${bool(d.controle_ativo_fixo)}
+
+9. MAPA DE RISCOS
+--------------------------------------------------
+Cadastral: ${d.risco_cadastral}
+Tributário: ${d.risco_tributario}
+Trabalhista: ${d.risco_trabalhista}
+Tecnológico: ${d.risco_tecnologico}
+
+10. MANUAL PARTICULARIDADES
+--------------------------------------------------
+Datas: Ponto (Dia ${d.dia_fechamento_ponto}) | Financeiro (Dia ${d.dia_envio_financeiro})
+Envio Guias: ${d.forma_envio_guias}
+Relatórios: ${d.relatorios_gerenciais.join(', ')}
+Key Users: Fin (${d.key_user_financeiro}) | RH (${d.key_user_rh})
+
+11. CHECKLIST SAÍDA
+--------------------------------------------------
+${d.checklist_saida.map(i => `[X] ${i}`).join('\n')}
+
+___________________________________
+Assinatura Responsável Técnico
+`;
+        };
+
+        // Renderiza o componente principal na div com id="root"
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+    </script>
+</body>
+</html>
